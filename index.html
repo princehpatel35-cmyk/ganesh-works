@@ -118,7 +118,7 @@ const redraw=()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.t
 function goOffline(why){if(ready||offline)return;offline=true;seed();stat='⚠️ '+why+' — ફેરફાર ફક્ત આ ફોનમાં સચવાશે. એપ ફરી ખોલો.';render()}
 function finish(){if(ready)return;ready=true;seed();stat=RO?'🟢 ઓનલાઇન — ફક્ત જોવાની પરવાનગી':'🟢 ઓનલાઇન — બધા ફોનમાં એ જ ડેટા';save();render()}
 const FB={apiKey:"AIzaSyC1R5xqNP58gcZi1amrMgDi5XhyrDUkWKQ",authDomain:"ganesh-engineering-works.firebaseapp.com",projectId:"ganesh-engineering-works",appId:"1:232115224181:web:75c07fe46daa157d5b423c"};
-const EDITORS=['hitesh','editor2','editor3','editor4','editor5'];
+const EDITORS=['hitesh','hitesh2','hitesh3','hitesh4','hitesh5'];
 const DOM='@ganesh.app';let RO=false,fdb=null,au=null,started=false;
 const $=i=>document.getElementById(i);
 function showLogin(m){$('lg').style.display='flex';$('lo').style.display='none';$('le').textContent=m||''}
@@ -132,9 +132,9 @@ function connect(){if(started)return;started=true;DB=fdb;const subs=[];
 (function(){if(typeof firebase=='undefined'||false){goOffline(typeof firebase=='undefined'?'ઇન્ટરનેટ નથી':'Firebase ની ચાવી હજી નાખી નથી');return}
  firebase.initializeApp(FB);au=firebase.auth();fdb=firebase.firestore();
  au.onAuthStateChanged(u=>{if(!u){started=false;showLogin();return}
-  const un=(u.email||'').split('@')[0].toLowerCase();RO=!EDITORS.includes(un);document.body.classList.toggle('ro',RO);
+  const em=(u.email||'').toLowerCase();RO=!(em.endsWith(DOM)&&EDITORS.includes(em.split('@')[0]));document.body.classList.toggle('ro',RO);
   $('lg').style.display='none';$('lo').style.display='';const r=$('rl');r.style.display='';r.textContent=RO?'👁️ ફક્ત જોવા':'✏️ એડિટર';connect()});
- $('lf').onsubmit=e=>{e.preventDefault();$('le').textContent='';au.signInWithEmailAndPassword($('lu').value.trim().toLowerCase()+DOM,$('lp').value).catch(()=>{$('le').textContent='યુઝરનેમ કે પાસવર્ડ ખોટો છે'})};
+ $('lf').onsubmit=e=>{e.preventDefault();$('le').textContent='';au.signInWithEmailAndPassword((v=>v.includes('@')?v:v+DOM)($('lu').value.trim().toLowerCase()),$('lp').value).catch(()=>{$('le').textContent='યુઝરનેમ કે પાસવર્ડ ખોટો છે'})};
  $('lo').onclick=()=>au.signOut().then(()=>location.reload())})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();setTimeout(()=>{const s=document.getElementById('sp');s&&s.remove()},3100);
